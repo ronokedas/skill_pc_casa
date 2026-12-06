@@ -27,7 +27,7 @@ Idioma de trabalho: português do Brasil.
 1. Confirmar raiz, README, stack, versões, processo de execução, Git status/log, rotas e estrutura do frontend.
 2. Mapear todas as telas, rotas, layouts, menus, componentes, estilos, ícones, assets, design tokens e estados visuais.
 3. Identificar biblioteca de UI, padrões de formulários/tabelas/modais/toasts, responsividade e acessibilidade existentes.
-4. Registrar problemas atuais reais: build, console, recursos 404, telas quebradas, carregamento, erros de API e navegação.
+4. Registrar problemas atuais reais: build, console, recursos 404, telas quebradas, carregamento, erros de API e navegação. Se a aplicação estiver parada, iniciá-la somente pelo comando/runtime já existente e apenas quando isso for necessário para observação; não instalar dependências, migrar ou alterar configuração para fazê-la subir no Estado A. Se a inicialização não for segura ou possível, registrar a limitação.
 5. Estabelecer baseline visual/funcional: telas principais, rotas, fluxos críticos, largura de viewport disponível, chamadas API e estado atual dos testes. Use navegador/capturas quando disponíveis. Não afirme que inspecionou visualmente sem captura ou observação real.
 
 ### 3.2 Contrato frontend/backend obrigatório
@@ -124,7 +124,7 @@ Pare antes de modificar a interface.
 1. Releia PROGRESSO-UI.md e CONTRATO-API.md. Confirme Git status e preserve alterações preexistentes.
 2. Crie branch redesign/ui-moderna (ou sufixo livre se já existir).
 3. Execute o plano na ordem: tokens/base → layout/navegação → componentes → telas uma por vez → estados → responsividade → acessibilidade → validação.
-4. Para cada tarefa: implementar → executar build/teste → validar contrato/regressão → registrar evidência → marcar [x] → commit style: ou feat(ui):.
+4. Para cada tarefa: implementar → executar build/teste → validar contrato/regressão → registrar evidência → marcar [x] → commit style: ou feat(ui):. Não acumular várias telas sem validar a tela atual; manter a interface inicializável a cada etapa quando possível.
 5. Alterar somente arquivos de frontend. Antes de editar arquivo, leia-o. Arquivo de backend, banco, rota, regra de negócio, auth ou integração não pode ser alterado.
 6. Não trocar framework, reordenar/recriar telas antigas sem necessidade, remover funcionalidade, mudar nomes/IDs usados por automação ou alterar eventos/contratos.
 7. Se uma melhoria exigir mudança fora da fronteira, manter alternativa de frontend ou deixar bloqueada e documentada; não ampliar escopo silenciosamente.
