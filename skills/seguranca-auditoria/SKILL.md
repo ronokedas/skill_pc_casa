@@ -91,7 +91,7 @@ Use somente scanners realmente disponíveis e adequados ao ambiente. Possíveis 
 
 - Não instalar scanner no host sem que isso esteja no escopo aprovado.
 - Docker não é obrigatório. Comandos em container só podem ser usados se Docker já fizer parte do projeto ou se a escolha tiver benefício concreto, constar do plano e for aprovada. Não baixar imagens apenas por padrão.
-- Se Gitleaks/Trivy já estiverem disponíveis, executar com saída redigida quando suportada e salvar evidência sem segredos.
+- Se Gitleaks/Trivy já estiverem disponíveis, executar com saída redigida quando suportada e salvar evidência sem segredos. Exemplos somente quando Docker já fizer parte do projeto ou tiver sido escolhido e aprovado: Gitleaks pode analisar uma montagem read-only do CAMINHO com a imagem oficial e a opção --redact; Trivy pode analisar a imagem com severidade HIGH,CRITICAL e a configuração local com trivy config. Não faça pull de imagens ou instale scanners apenas por padrão.
 - Se o scanner não estiver disponível, usar revisão manual e ferramentas existentes; registrar exatamente a limitação. Não dizer “scan passou” quando o scanner não foi executado.
 - Para fallback manual de padrões de segredos, usar busca por nomes/padrões de tokens, chaves privadas, senhas e connection strings, sem imprimir correspondências completas.
 - Revisar histórico Git para identificar exposição, mas nunca reescrever/apagar histórico publicado. Tratar rotação como ação do responsável.
@@ -151,7 +151,8 @@ Aplique somente controles adequados à arquitetura e explicitados no plano, como
 - adicionar rate limit em login/API pública somente se a rota e a arquitetura justificarem;
 - definir headers (HSTS somente em contexto HTTPS real, X-Content-Type-Options, frame-ancestors/X-Frame-Options, Referrer-Policy e CSP quando compatível);
 - reduzir privilégios de processo/container e exposição desnecessária de portas;
-- configurar healthchecks/restart policy/limites quando aplicáveis;
+- configurar healthchecks, restart policy e limites de CPU/memória quando aplicáveis; em containers, avaliar usuário não-root, multi-stage sem devDependencies no runtime e ausência de portas publicadas para serviços internos que não precisam ser acessíveis pelo host;
+- configurar origens permitidas por variável de ambiente (ALLOWED_ORIGINS ou convenção existente), nunca trocar silenciosamente para wildcard;
 - atualizar dependência vulnerável de forma compatível, sem upgrade major não aprovado;
 - corrigir configuração insegura do build/runtime;
 - atualizar instruções locais de backup/restore e recuperação.
@@ -177,7 +178,7 @@ Executar e salvar evidências reais, conforme aplicável:
 - testes dos controles implementados;
 - headers observados em resposta HTTP;
 - CORS: origem permitida e origem não permitida, quando CORS existir;
-- rate limit: provar transição para 429, se rate limit foi implementado e a rota é adequada; não gerar carga abusiva;
+- rate limit: provar transição de respostas normais para 429 (por exemplo, 200 → 429), se rate limit foi implementado e a rota é adequada; não gerar carga abusiva;
 - regressão de rotas/fluxos;
 - backup/restore em ambiente descartável quando previsto;
 - logs sem erro novo relevante;
