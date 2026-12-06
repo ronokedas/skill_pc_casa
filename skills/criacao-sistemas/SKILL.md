@@ -38,7 +38,7 @@ Se o destino não foi informado e não puder ser inferido do contexto, peça som
 - Se existir, inventarie arquivos e determine o que pode ser preservado. Nunca sobrescreva conteúdo preexistente sem leitura e plano explícito.
 - Nome sugerido para novo projeto: kebab-case, sem impor renomeação de diretório existente.
 
-Inspecione o Windows/runtimes, linguagens, versões, gerenciadores de pacotes, ferramentas disponíveis, portas e permissões relevantes. Não instale ferramentas durante Estado A. Confira portas somente para serviços que realmente serão iniciados.
+Inspecione o Windows/runtimes, linguagens, versões, gerenciadores de pacotes, ferramentas disponíveis, portas e permissões relevantes. Não instale ferramentas durante Estado A. Confira portas somente para serviços que realmente serão iniciados. No Windows, verifique listeners com Get-NetTCPConnection -State Listen -LocalPort <porta> -ErrorAction SilentlyContinue e considere faixas reservadas exibidas por netsh interface ipv4 show excludedportrange protocol=tcp antes de escolher porta.
 
 ## 4. Escolha de stack e arquitetura
 
@@ -150,6 +150,12 @@ Use o modo aprovado:
 Ciclo de falha:
 erro → ler saída completa e logs relevantes → localizar causa raiz → corrigir → repetir teste.
 Máximo de três tentativas com a mesma abordagem; depois escolha abordagem diferente. Não mascare erro nem diga que está operacional sem prova. Só pare diante de bloqueio externo real, como credencial indispensável ausente, permissão administrativa necessária ou runtime aprovado indisponível sem alternativa segura. Continue tarefas independentes quando possível.
+
+### Regras práticas do Windows 11
+- No PowerShell 5.1, não use &&; prefira comandos separados ou ;. Coloque caminhos entre aspas.
+- Para HTTP, use Invoke-RestMethod quando adequado ou curl.exe (nunca o alias curl puro). Use curl.exe -i quando headers/status 4xx/5xx fizerem parte do teste.
+- Se Docker tiver sido escolhido, verifique docker info e Compose; se falhar, investigue Docker Desktop e aguarde o limite aprovado. Se Docker não foi escolhido, não inicie nem diagnostique Docker como pré-requisito.
+- Toda resposta de execução deve ser acompanhada da chamada de ferramenta que realizou a operação ou da evidência observada; entre ações, use no máximo uma linha curta de status. A resposta final consolida apenas resultados realmente verificados.
 
 ## 8. Plugins e revisão
 
