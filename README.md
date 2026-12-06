@@ -5,6 +5,7 @@ Pacote portátil das seis especialidades de engenharia de software usadas com o 
 Este repositório contém somente:
 - as seis skills especializadas, cada uma em seu próprio diretório;
 - seis mini-prompts independentes para ativá-las;
+- a licença MIT que rege o uso, cópia, modificação e distribuição do pacote;
 - este manual de instalação e uso.
 
 Não contém cópias de prompts operacionais antigos, backups, inventários, planos de projetos, arquivos de outros sistemas ou credenciais.
@@ -14,6 +15,7 @@ Não contém cópias de prompts operacionais antigos, backups, inventários, pla
 ```text
 skill_pc_casa/
 ├── README.md
+├── LICENSE
 ├── mini-prompts/
 │   ├── 00-planejamento.md
 │   ├── 01-criacao.md
@@ -112,7 +114,15 @@ Troque o caminho do exemplo pelo caminho real do clone.
 
 Depois de atualizar, use os mini-prompts da versão nova. Se você copiou um mini-prompt para outro lugar, confira também se ele aponta para a pasta atual do repositório.
 
-## 7. Limites do que este repositório faz
+## 7. Licença
+
+Este repositório é distribuído sob a Licença MIT. Ela permite usar, copiar, modificar, mesclar, publicar, distribuir, sublicenciar e vender cópias do pacote, desde que o aviso de copyright e o texto integral da licença sejam mantidos nas cópias ou em partes substanciais do software.
+
+O uso é fornecido sem garantia. Consulte o arquivo `LICENSE` na raiz para ler os termos jurídicos completos.
+
+Copyright (c) 2026 Rosano Silva De Souza.
+
+## 8. Limites do que este repositório faz
 
 Este pacote organiza as instruções das seis especialidades. Ele não instala automaticamente skills dentro de cada produto de IA, não ativa o CasaPC por si só e não configura permissões, credenciais, servidores ou conexões MCP. A IA precisa ter acesso ao arquivo local da skill e às ferramentas necessárias no ambiente onde será usada.
 
