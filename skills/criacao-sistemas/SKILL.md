@@ -64,7 +64,7 @@ Não escolha tecnologia somente por familiaridade do modelo. Verifique compatibi
 
 ## 5. Artefato de plano — Estado A
 
-Crie somente a pasta de destino se necessário e o arquivo PROGRESSO.md como artefato de planejamento retomável. Não crie ainda código-fonte, manifests da aplicação, banco, serviços, dependências ou arquivos operacionais do sistema.
+Crie somente a pasta de destino se necessário e o arquivo PROGRESSO.md como artefato de planejamento retomável. Se PROGRESSO.md já existir, leia-o e preserve seu conteúdo e histórico; não sobrescreva silenciosamente o progresso de outro trabalho. Não crie ainda código-fonte, manifests da aplicação, banco, serviços, dependências ou arquivos operacionais do sistema.
 
 PROGRESSO.md deve conter:
 - objetivo, escopo e restrições;
