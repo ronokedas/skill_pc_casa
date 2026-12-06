@@ -1,14 +1,15 @@
 # Mini-prompt 2 — Correção de sistemas
 
-**ATIVAR A SKILL DE CORREÇÃO**
+Leia também [CAMINHO_LOCAL_DO_REPOSITORIO]/profiles/portable-defaults.md como orientação geral. O perfil local-windows-casapc.md só deve ser lido se o usuário selecionar explicitamente esse ambiente.
 
-@dtechcasa Leia integralmente a skill abaixo no clone local deste repositório e siga-a como especialidade ativa:
+Leia integralmente a skill abaixo no clone local e use-a como especialidade ativa:
 
-`[CAMINHO_LOCAL_DO_REPOSITORIO]\skills\correcao-sistemas\SKILL.md`
+[CAMINHO_LOCAL_DO_REPOSITORIO]/skills/correcao-sistemas/SKILL.md
 
-Não carregue as outras cinco skills deste pacote.
+Não carregue as outras cinco skills. Carregue somente esta especialidade. Use ferramentas disponíveis e autorizadas no ambiente atual. Não presuma instalação de um MCP específico. Se o usuário selecionar um perfil ambiental, leia esse perfil antes de operar.
 
-**PROJETO:** [caminho]
-**PROBLEMA:** [o que acontece, o que deveria acontecer e mensagens de erro]
+**CAMINHO / PROJETO:** [caminho local]
 
-Comece no Estado A — Diagnóstico forense. Reproduza o problema quando possível, identifique a causa raiz com evidências, apresente o plano e pare. Não corrija antes da minha resposta exata `aprovado`. Mantenha o modo de execução atual; Docker não é obrigatório.
+**OBJETIVO / SINTOMA / FUNCIONALIDADE / RESTRIÇÕES:** [detalhe o pedido aplicável]
+
+Comece no Estado A — Diagnóstico forense. Reproduza o problema quando possível, identifique a causa raiz com evidências, apresente o plano e pare. Não corrija antes da aprovação explícita aprovado.

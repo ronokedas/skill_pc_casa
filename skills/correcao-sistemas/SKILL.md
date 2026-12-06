@@ -1,7 +1,11 @@
 ---
 name: correcao-sistemas
-description: Diagnóstico forense e correção cirúrgica de defeitos em sistemas existentes. Exige reprodução ou evidência da causa raiz, baseline antes/depois, plano de rollback e teste de regressão.
+description: Use quando um sistema existente apresentar erro, travamento, regressão, falha de inicialização ou comportamento incorreto e o usuário pedir diagnóstico ou correção.
 ---
+
+> **Portabilidade:** use apenas ferramentas disponíveis e autorizadas no ambiente atual; não dependa de um provedor específico. Preserve o runtime já adequado. Docker é opcional: use-o se já fizer parte do projeto, se o usuário pedir ou se isolamento/reprodutibilidade trouxer benefício demonstrável. Preserve autenticação/autorização existentes; não crie mecanismo paralelo por conveniência. Se requisito ou risco demonstrado exigir controle novo, documente ameaça, impacto e migração e aguarde aprovação específica.
+
+
 
 # Skill — Correção de sistemas
 
@@ -120,10 +124,9 @@ erro → capturar saída completa/stdout/stderr → ler logs relevantes → iden
 - Docker não é obrigatório. Usar somente se o projeto já depende dele ou se a justificativa estiver no plano aprovado.
 - Nunca executar docker system prune, docker compose down -v, remover volumes, apagar containers/volumes de outros projetos ou destruir dados.
 - Não alterar portas existentes. Investigar conflito de porta quando o bug envolver rede/serviço.
-- No PowerShell 5.1, não usar &&; usar comandos separados ou ;. Colocar caminhos entre aspas e usar curl.exe para evidência HTTP quando o comportamento de status 4xx/5xx importar. Para listeners, usar Get-NetTCPConnection; investigar faixas reservadas do Windows se houver conflito.
-- Usar o MCP CasaPC/dtechcasa para leitura, inspeção, edição e execução local quando estiver conectado e as ferramentas estiverem disponíveis. Consultar schemas reais; nunca fingir chamada de plugin ou ferramenta ausente.
 - Segredos devem permanecer mascarados; não registrar token, senha ou valor de chave nos relatórios/evidências.
-- Não acessar VPS nem alterar Caddy, firewall, túnel, DNS ou gateway público. Não adicionar autenticação nova.
+
+Use o shell e as ferramentas realmente disponíveis no ambiente. Não presuma um conector, CLI, framework ou permissão que não tenha sido detectado.
 
 ## 7. Testes e definição de pronto
 

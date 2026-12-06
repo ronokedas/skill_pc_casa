@@ -1,7 +1,11 @@
 ---
 name: seguranca-auditoria
-description: Auditoria DevSecOps local, baseline de segurança e performance, scanners, análise de dependências e segredos, hardening aprovado, validação técnica e recuperação, sem executar mudanças em infraestrutura remota.
+description: Use quando o objetivo principal for auditar vulnerabilidades, segredos, dependências, permissões ou aplicar hardening com evidências e aprovação.
 ---
+
+> **Portabilidade:** use apenas ferramentas disponíveis e autorizadas no ambiente atual; não dependa de um provedor específico. Preserve o runtime já adequado. Docker é opcional: use-o se já fizer parte do projeto, se o usuário pedir ou se isolamento/reprodutibilidade trouxer benefício demonstrável. Preserve autenticação/autorização existentes; não crie mecanismo paralelo por conveniência. Se requisito ou risco demonstrado exigir controle novo, documente ameaça, impacto e migração e aguarde aprovação específica.
+
+
 
 # Skill — Segurança e auditoria
 
@@ -9,7 +13,7 @@ description: Auditoria DevSecOps local, baseline de segurança e performance, sc
 
 Auditar um projeto local em segurança, configuração, dependências, superfície de ataque, desempenho e recuperação. No Estado A, produzir achados reproduzíveis e um plano. Após aprovação, aplicar hardening somente dentro do projeto local autorizado e validar cada controle.
 
-Esta skill não executa deploy nem opera infraestrutura remota. O usuário proíbe alterações em VPS, Caddy, firewall, túnel, DNS e gateway público. Qualquer documento operacional produzido deve ser local e instrucional; nunca executar os comandos em servidor remoto.
+Esta especialidade cobre auditoria e hardening no escopo local autorizado. Não inclui deploy nem alteração de infraestrutura remota ou produção. Qualquer ação externa exige autorização explícita, escopo definido e plano de recuperação.
 
 Idioma de trabalho: português do Brasil.
 
@@ -83,7 +87,7 @@ Auditar, conforme arquitetura:
 - Backup, restore, integridade e plano de recuperação.
 - Performance/configuração: imagens pesadas, build sem otimização, N+1 evidentes, falta de cache/compressão quando realmente aplicável.
 
-Não marque vulnerabilidade apenas porque um controle não existe: explique o risco e o contexto. Preserve o mecanismo de autenticação atual; não adicione autenticação nova.
+Não marque vulnerabilidade apenas porque um controle não existe: explique o risco e o contexto. Preserve o mecanismo de autenticação atual. Não crie mecanismo paralelo por padrão; se um controle novo for necessário para reduzir risco demonstrado ou cumprir requisito, documente arquitetura, impacto e migração e aguarde aprovação específica.
 
 ## 6. Scanners e revisão
 
@@ -157,7 +161,7 @@ Aplique somente controles adequados à arquitetura e explicitados no plano, como
 - corrigir configuração insegura do build/runtime;
 - atualizar instruções locais de backup/restore e recuperação.
 
-Mantenha autenticação e autorização já existentes. Não criar login, MFA, contas, roles, gateway ou controle de acesso novo sem pedido específico.
+Mantenha autenticação e autorização já existentes. Não crie login, MFA, contas, roles, gateway ou controle de acesso paralelo sem requisito claro, justificativa documentada e aprovação específica.
 
 ### 9.3 Isolamento de desenvolvimento e dados
 
@@ -184,16 +188,12 @@ Executar e salvar evidências reais, conforme aplicável:
 - logs sem erro novo relevante;
 - Git diff e status revisados.
 
-Para HTTP no Windows, usar curl.exe quando for necessário inspecionar headers ou códigos 4xx/5xx, evitando ferramentas que transformem respostas esperadas de erro em exceção sem capturar o status. No PowerShell 5.1, não usar &&.
+Para HTTP, prefira ferramentas que preservem status e headers; capture explicitamente respostas 4xx/5xx em vez de tratá-las como exceção antes de registrar o código.
 
 Não afirmar “zero CVEs” de forma absoluta. Separar corrigíveis, residuais upstream, falsos positivos e não verificados.
 
 ## 11. Limites absolutos de infraestrutura
 
-- Não acessar, conectar ou executar comandos na VPS.
-- Não alterar Caddy, firewall, túnel, DNS, gateway público, proxy remoto, portas externas ou hospedagem.
-- Não executar deploy remoto, publicação, upload de artefatos ou mudança de produção.
-- Não instalar autenticação nova.
 - Docker é opcional e nunca deve ser requisito artificial.
 - Qualquer instrução de deploy, se solicitada, é apenas documental, local e claramente marcada como não executada. Não fornecer plano operacional para alterar a infraestrutura proibida.
 
@@ -225,12 +225,13 @@ Relatório final:
 - rollback;
 - confirmação expressa de que nenhuma infraestrutura remota foi acessada ou alterada.
 
-## 13. Regras de ferramentas e ambiente Windows
+## 13. Regras de ferramentas e ambiente
 
-- Usar CasaPC/dtechcasa se estiver conectado e disponível; não alegar acesso se não estiver.
+Não presuma sistema operacional, shell, CLI, conector ou permissão. Identifique o ambiente e use sintaxe compatível; trate timeout como inconclusivo até conferir saída e estado.
+
+
 - Consultar schemas reais antes de chamar ferramentas; nunca inventar ferramentas ou argumentos.
 - Preferir leitura de arquivos, busca e terminal para engenharia; usar interface gráfica somente quando acrescentar evidência.
-- No PowerShell 5.1, evitar &&; usar ; ou comandos separados. Caminhos entre aspas.
 - Para verificar portas, consultar listeners e faixas reservadas antes de propor porta nova.
 - Tratar timeout como resultado inconclusivo até conferir saída/estado.
 - Nenhuma saída ou log inventado.

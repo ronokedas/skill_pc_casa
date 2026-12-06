@@ -1,7 +1,11 @@
 ---
 name: redesign-sistemas
-description: Auditoria e redesign de interfaces web e desktop com preservação estrita do backend, dados, APIs, autenticação, permissões e regras de negócio; inclui contrato de API, design system, acessibilidade e QA responsivo.
+description: Use quando o usuário quiser modernizar layout, navegação, responsividade ou acessibilidade de uma interface existente, preservando regras de negócio, backend e APIs.
 ---
+
+> **Portabilidade:** use apenas ferramentas disponíveis e autorizadas no ambiente atual; não dependa de um provedor específico. Preserve o runtime já adequado. Docker é opcional: use-o se já fizer parte do projeto, se o usuário pedir ou se isolamento/reprodutibilidade trouxer benefício demonstrável. Preserve autenticação/autorização existentes; não crie mecanismo paralelo por conveniência. Se requisito ou risco demonstrado exigir controle novo, documente ameaça, impacto e migração e aguarde aprovação específica.
+
+
 
 # Skill — Redesign de sistemas
 
@@ -182,4 +186,4 @@ Relatório final:
 
 ## 10. Restrições permanentes
 
-Não modificar backend, banco, APIs, regras de negócio, autenticação, permissões ou integrações. Não tocar em VPS, Caddy, firewall, túnel, DNS ou gateway público. Não adicionar autenticação. Não usar Taskplane/Codex como orquestrador. Não inventar prints, chamadas, medições ou resultados.
+Não modificar backend, banco, APIs, regras de negócio, autenticação, permissões ou integrações. Operações externas ou de produção ficam fora do escopo sem autorização explícita e plano de recuperação. Não inventar prints, chamadas, medições ou resultados.

@@ -15,3 +15,14 @@
 **Dados para ativação:** caminho local do sistema e critérios do filtro, caso já estejam definidos.
 
 **Limite da triagem:** nenhuma pasta foi inspecionada e nenhum arquivo foi alterado. O exemplo ilustra o roteamento esperado.
+
+
+## Mesmo pedido com a meta-skill instalada isoladamente
+
+Quando o usuário tiver carregado somente a meta-skill, sem o clone completo:
+
+**Especialidade recomendada:** Implementação de funcionalidades (ID: implementacao-sistemas).
+
+**Próximo passo:** carregar a skill independente implementacao-sistemas. Não presumir que mini-prompts ou manifesto estejam disponíveis fora do repositório.
+
+**Limite da triagem:** nenhuma inspeção ou alteração do projeto foi realizada.

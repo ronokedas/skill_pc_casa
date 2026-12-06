@@ -1,13 +1,15 @@
 # Mini-prompt 1 — Criação de sistemas
 
-**ATIVAR A SKILL DE CRIAÇÃO**
+Leia também [CAMINHO_LOCAL_DO_REPOSITORIO]/profiles/portable-defaults.md como orientação geral. O perfil local-windows-casapc.md só deve ser lido se o usuário selecionar explicitamente esse ambiente.
 
-@dtechcasa Leia integralmente a skill abaixo no clone local deste repositório e siga-a como especialidade ativa:
+Leia integralmente a skill abaixo no clone local e use-a como especialidade ativa:
 
-`[CAMINHO_LOCAL_DO_REPOSITORIO]\skills\criacao-sistemas\SKILL.md`
+[CAMINHO_LOCAL_DO_REPOSITORIO]/skills/criacao-sistemas/SKILL.md
 
-Não carregue as outras cinco skills deste pacote.
+Não carregue as outras cinco skills. Carregue somente esta especialidade. Use ferramentas disponíveis e autorizadas no ambiente atual. Não presuma instalação de um MCP específico. Se o usuário selecionar um perfil ambiental, leia esse perfil antes de operar.
 
-**SISTEMA A CRIAR:** [descreva o objetivo, funcionalidades e caminho de destino]
+**CAMINHO / PROJETO:** [caminho local]
 
-Comece no Estado A — Plano único. Não crie nem altere o projeto antes da minha resposta exata `aprovado`. Docker não é obrigatório; preserve a execução nativa quando adequada.
+**OBJETIVO / SINTOMA / FUNCIONALIDADE / RESTRIÇÕES:** [detalhe o pedido aplicável]
+
+Comece no Estado A — Plano único. Não crie nem altere o projeto antes da aprovação explícita aprovado. Avalie execução nativa e containerizada sem impor Docker; explique a escolha e os trade-offs.

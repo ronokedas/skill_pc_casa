@@ -1,16 +1,15 @@
 # Mini-prompt 4 — Implementação de funcionalidades
 
-**ATIVAR A SKILL DE IMPLEMENTAÇÃO**
+Leia também [CAMINHO_LOCAL_DO_REPOSITORIO]/profiles/portable-defaults.md como orientação geral. O perfil local-windows-casapc.md só deve ser lido se o usuário selecionar explicitamente esse ambiente.
 
-@dtechcasa Leia integralmente a skill abaixo no clone local deste repositório e siga-a como especialidade ativa:
+Leia integralmente a skill abaixo no clone local e use-a como especialidade ativa:
 
-`[CAMINHO_LOCAL_DO_REPOSITORIO]\skills\implementacao-sistemas\SKILL.md`
+[CAMINHO_LOCAL_DO_REPOSITORIO]/skills/implementacao-sistemas/SKILL.md
 
-Não carregue as outras cinco skills deste pacote.
+Não carregue as outras cinco skills. Carregue somente esta especialidade. Use ferramentas disponíveis e autorizadas no ambiente atual. Não presuma instalação de um MCP específico. Se o usuário selecionar um perfil ambiental, leia esse perfil antes de operar.
 
-**PROJETO:** [caminho do sistema existente]
-**FUNCIONALIDADES DESEJADAS:**
-1. [descreva em linguagem comum]
-2. [descreva em linguagem comum]
+**CAMINHO / PROJETO:** [caminho local]
 
-Comece no Estado A — Diagnóstico + Plano Único. Descubra o sistema, meça a baseline, mapeie impacto, riscos e critérios de aceite. Pare e aguarde minha resposta exata `aprovado` antes de implementar.
+**OBJETIVO / SINTOMA / FUNCIONALIDADE / RESTRIÇÕES:** [detalhe o pedido aplicável]
+
+Comece no Estado A — Diagnóstico + Plano Único. Descubra o sistema, meça a baseline, mapeie impacto, riscos e critérios de aceite. Pare e aguarde aprovação explícita aprovado antes de implementar.

@@ -1,370 +1,413 @@
 {
-    "manifest_schema_version":  "1.0.0",
-    "package":  {
-                    "id":  "skill-pc-casa",
-                    "name":  "Skill PC Casa",
-                    "version":  "1.1.0",
-                    "language":  "pt-BR",
-                    "license":  "MIT",
-                    "repository":  "https://github.com/ronokedas/skill_pc_casa",
-                    "description":  "Pacote de seis especialidades locais de engenharia de software e uma skill meta para selecionar a especialidade adequada.",
-                    "compatibility":  {
-                                          "operating_system":  "Windows 11 como ambiente-alvo documentado; adapte os comandos quando o ambiente for diferente.",
-                                          "local_operations":  "Requer ambiente de IA com acesso autorizado aos arquivos e ferramentas locais. Para operaÃ§Ãµes no Windows descritas pelas skills, requer CasaPC/MCP configurado separadamente.",
-                                          "installation_note":  "O repositÃ³rio nÃ£o instala, ativa, autentica nem configura CasaPC/MCP ou skills dentro de produtos de IA."
-                                      }
-                },
-    "loading_policy":  {
-                           "selection":  "Quando houver dÃºvida, leia manifest.json e skills/meta-selecao/SKILL.md; depois carregue somente a especialidade recomendada.",
-                           "specialization":  "Carregue uma Ãºnica skill especializada por tarefa. NÃ£o carregue todas as seis por padrÃ£o.",
-                           "approval":  "Respeite o gate de aprovaÃ§Ã£o documentado em cada skill. AprovaÃ§Ã£o nÃ£o amplia o escopo nem autoriza operaÃ§Ãµes destrutivas ou remotas."
-                       },
-    "shared_dependencies":  [
-                                {
-                                    "id":  "ai-agent",
-                                    "required_for":  "Todas as skills",
-                                    "description":  "Agente capaz de ler arquivos Markdown locais e seguir instruÃ§Ãµes."
-                                },
-                                {
-                                    "id":  "casapc-mcp",
-                                    "required_for":  "OperaÃ§Ãµes locais no Windows",
-                                    "description":  "CasaPC/MCP configurado e autorizado separadamente pelo usuÃ¡rio; nÃ£o Ã© instalado pelo pacote."
-                                },
-                                {
-                                    "id":  "workstation-skill",
-                                    "required_for":  "OperaÃ§Ãµes locais com CasaPC",
-                                    "description":  "Skill geral de operaÃ§Ã£o e protocolo de seguranÃ§a do ambiente CasaPC."
-                                },
-                                {
-                                    "id":  "web-access-optional",
-                                    "required_for":  "Planejamento estratégico",
-                                    "description":  "Acesso à web para verificar versões, suporte, advisories e fontes atuais; quando indisponível, a skill deve declarar a limitação."
-                                },
-                                {
-                                    "id":  "runtime-and-test-tools-optional",
-                                    "required_for":  "Criação, correção e implementação",
-                                    "description":  "Runtime, gerenciador de pacotes, ferramentas de build e framework de testes correspondentes ao projeto-alvo, quando existentes."
-                                },
-                                {
-                                    "id":  "browser-or-ui-validation-optional",
-                                    "required_for":  "Redesign de sistemas",
-                                    "description":  "Navegador ou ferramenta visual para validação de interface, se disponível no ambiente."
-                                },
-                                {
-                                    "id":  "security-scanners-optional",
-                                    "required_for":  "Segurança e auditoria",
-                                    "description":  "Scanners de segurança apropriados, somente se já estiverem disponíveis e forem seguros para o alvo."
-                                }
-                            ],
-    "skills":  [
-                   {
-                       "id":  "meta-selecao",
-                       "name":  "SeleÃ§Ã£o de especialidade",
-                       "version":  "1.0.0",
-                       "role":  "router",
-                       "path":  "skills/meta-selecao/SKILL.md",
-                       "mini_prompt":  "mini-prompts/06-selecao.md",
-                       "example":  "skills/meta-selecao/examples/EXEMPLO.md",
-                       "summary":  "Classifica a necessidade descrita e recomenda qual das seis especialidades usar, sem executar nem alterar o projeto.",
-                       "inputs":  [
-                                      {
-                                          "name":  "DESCRICAO_DO_PROBLEMA",
-                                          "type":  "string",
-                                          "required":  true,
-                                          "description":  "O que estÃ¡ acontecendo ou o resultado desejado."
-                                      },
-                                      {
-                                          "name":  "CAMINHO_DO_PROJETO",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "Caminho local, se jÃ¡ conhecido; nÃ£o Ã© necessÃ¡rio apenas para classificar o pedido."
-                                      },
-                                      {
-                                          "name":  "RESTRICOES",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "Limites tÃ©cnicos, operacionais ou de escopo."
-                                      }
-                                  ],
-                       "outputs":  [
-                                       "especialidade recomendada",
-                                       "justificativa vinculada ao pedido",
-                                       "alternativa prÃ³xima quando houver ambiguidade",
-                                       "mini-prompt indicado e campos faltantes"
-                                   ],
-                       "dependencies":  [
-                                            "ai-agent"
-                                        ],
-                       "approval_gate":  "A skill meta apenas recomenda e prepara o roteamento. A execuÃ§Ã£o depende do mini-prompt especializado e dos gates definidos nele."
-                   },
-                   {
-                       "id":  "planejamento-sistemas",
-                       "name":  "Planejamento estratÃ©gico",
-                       "version":  "1.0.0",
-                       "role":  "specialist",
-                       "path":  "skills/planejamento-sistemas/SKILL.md",
-                       "mini_prompt":  "mini-prompts/00-planejamento.md",
-                       "example":  "skills/planejamento-sistemas/examples/EXEMPLO.md",
-                       "summary":  "Reconhecimento, pesquisa, diagnÃ³stico de oportunidades, priorizaÃ§Ã£o e plano executÃ¡vel em modo somente leitura.",
-                       "inputs":  [
-                                      {
-                                          "name":  "CAMINHO",
-                                          "type":  "path",
-                                          "required":  true,
-                                          "description":  "Pasta ou projeto a analisar."
-                                      },
-                                      {
-                                          "name":  "OBJETIVO",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "M1 direcionado, M2 vago ou M3 aberto."
-                                      },
-                                      {
-                                          "name":  "RESTRICOES",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "OrÃ§amento, prazo, stack, privacidade e limites."
-                                      }
-                                  ],
-                       "outputs":  [
-                                       "PLANO.md",
-                                       "evidÃªncias locais",
-                                       "pesquisa referenciada quando disponÃ­vel",
-                                       "prioridades, riscos e critÃ©rios de aceite"
-                                   ],
-                       "dependencies":  [
-                                            "ai-agent",
-                                            "casapc-mcp",
-                                            "workstation-skill",
-                                            "web-access-optional"
-                                        ],
-                       "approval_gate":  "O planejamento nÃ£o implementa. A resposta exata `aprovado` autoriza somente gerar o prompt completo de execuÃ§Ã£o, nÃ£o executar o plano."
-                   },
-                   {
-                       "id":  "criacao-sistemas",
-                       "name":  "CriaÃ§Ã£o de sistemas",
-                       "version":  "1.0.0",
-                       "role":  "specialist",
-                       "path":  "skills/criacao-sistemas/SKILL.md",
-                       "mini_prompt":  "mini-prompts/01-criacao.md",
-                       "example":  "skills/criacao-sistemas/examples/EXEMPLO.md",
-                       "summary":  "Planeja e cria um sistema novo no destino autorizado, com arquitetura, documentaÃ§Ã£o, testes e validaÃ§Ã£o.",
-                       "inputs":  [
-                                      {
-                                          "name":  "DESTINO",
-                                          "type":  "path",
-                                          "required":  true,
-                                          "description":  "Pasta autorizada para o sistema novo."
-                                      },
-                                      {
-                                          "name":  "OBJETIVO",
-                                          "type":  "string",
-                                          "required":  true,
-                                          "description":  "O que o sistema deve fazer e para quem."
-                                      },
-                                      {
-                                          "name":  "REQUISITOS",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "Funcionalidades, telas, integraÃ§Ãµes e critÃ©rios."
-                                      },
-                                      {
-                                          "name":  "RESTRICOES",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "Stack, runtime, orÃ§amento, privacidade e limites."
-                                      }
-                                  ],
-                       "outputs":  [
-                                       "sistema implementado no destino autorizado",
-                                       "documentaÃ§Ã£o e progresso",
-                                       "testes e evidÃªncias reais"
-                                   ],
-                       "dependencies":  [
-                                            "ai-agent",
-                                            "casapc-mcp",
-                                            "workstation-skill",
-                                            "runtime-and-test-tools-optional"
-                                        ],
-                       "approval_gate":  "ComeÃ§a no Estado A. O Estado B sÃ³ inicia apÃ³s a aprovaÃ§Ã£o explÃ­cita exigida pela skill."
-                   },
-                   {
-                       "id":  "correcao-sistemas",
-                       "name":  "CorreÃ§Ã£o de sistemas",
-                       "version":  "1.0.0",
-                       "role":  "specialist",
-                       "path":  "skills/correcao-sistemas/SKILL.md",
-                       "mini_prompt":  "mini-prompts/02-correcao.md",
-                       "example":  "skills/correcao-sistemas/examples/EXEMPLO.md",
-                       "summary":  "Investiga defeitos, reproduz falhas, identifica causa raiz e aplica correÃ§Ã£o cirÃºrgica com regressÃ£o.",
-                       "inputs":  [
-                                      {
-                                          "name":  "CAMINHO",
-                                          "type":  "path",
-                                          "required":  true,
-                                          "description":  "Raiz do sistema com defeito."
-                                      },
-                                      {
-                                          "name":  "SINTOMA",
-                                          "type":  "string",
-                                          "required":  true,
-                                          "description":  "Erro, comportamento incorreto ou forma de reproduÃ§Ã£o."
-                                      },
-                                      {
-                                          "name":  "CONTEXTO",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "Quando comeÃ§ou, logs, ambiente e mudanÃ§as recentes."
-                                      }
-                                  ],
-                       "outputs":  [
-                                       "diagnÃ³stico com evidÃªncias",
-                                       "PROGRESSO-FIX.md",
-                                       "correÃ§Ã£o autorizada",
-                                       "teste de regressÃ£o e relatÃ³rio"
-                                   ],
-                       "dependencies":  [
-                                            "ai-agent",
-                                            "casapc-mcp",
-                                            "workstation-skill",
-                                            "runtime-and-test-tools-optional"
-                                        ],
-                       "approval_gate":  "ComeÃ§a no Estado A. Aplicar a correÃ§Ã£o depende da aprovaÃ§Ã£o explÃ­cita prevista na skill."
-                   },
-                   {
-                       "id":  "redesign-sistemas",
-                       "name":  "Redesign de sistemas",
-                       "version":  "1.0.0",
-                       "role":  "specialist",
-                       "path":  "skills/redesign-sistemas/SKILL.md",
-                       "mini_prompt":  "mini-prompts/03-redesign.md",
-                       "example":  "skills/redesign-sistemas/examples/EXEMPLO.md",
-                       "summary":  "Moderniza UX/UI e frontend preservando backend, APIs, contratos e comportamento existente.",
-                       "inputs":  [
-                                      {
-                                          "name":  "CAMINHO",
-                                          "type":  "path",
-                                          "required":  true,
-                                          "description":  "Raiz do sistema cuja interface serÃ¡ redesenhada."
-                                      },
-                                      {
-                                          "name":  "OBJETIVO_VISUAL",
-                                          "type":  "string",
-                                          "required":  true,
-                                          "description":  "Problemas visuais e experiÃªncia desejada."
-                                      },
-                                      {
-                                          "name":  "REFERENCIAS",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "Imagens, produtos ou direÃ§Ãµes visuais de referÃªncia."
-                                      },
-                                      {
-                                          "name":  "RESTRICOES",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "Telas, dispositivos, acessibilidade e contratos que devem ser preservados."
-                                      }
-                                  ],
-                       "outputs":  [
-                                       "baseline visual e funcional",
-                                       "CONTRATO-API.md",
-                                       "plano e tokens de design",
-                                       "frontend redesenhado e validaÃ§Ã£o visual quando autorizados"
-                                   ],
-                       "dependencies":  [
-                                            "ai-agent",
-                                            "casapc-mcp",
-                                            "workstation-skill",
-                                            "browser-or-ui-validation-optional"
-                                        ],
-                       "approval_gate":  "ComeÃ§a no Estado A; mudanÃ§as de frontend no Estado B exigem a aprovaÃ§Ã£o explÃ­cita definida na skill."
-                   },
-                   {
-                       "id":  "implementacao-sistemas",
-                       "name":  "ImplementaÃ§Ã£o de funcionalidades",
-                       "version":  "1.0.0",
-                       "role":  "specialist",
-                       "path":  "skills/implementacao-sistemas/SKILL.md",
-                       "mini_prompt":  "mini-prompts/04-implementacao.md",
-                       "example":  "skills/implementacao-sistemas/examples/EXEMPLO.md",
-                       "summary":  "Adiciona funcionalidades a um sistema existente de forma aditiva, com baseline, compatibilidade e regressÃ£o.",
-                       "inputs":  [
-                                      {
-                                          "name":  "CAMINHO",
-                                          "type":  "path",
-                                          "required":  true,
-                                          "description":  "Raiz do sistema existente."
-                                      },
-                                      {
-                                          "name":  "FUNCIONALIDADE",
-                                          "type":  "string",
-                                          "required":  true,
-                                          "description":  "Nova capacidade desejada."
-                                      },
-                                      {
-                                          "name":  "CRITERIOS_DE_ACEITE",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "Comportamentos observÃ¡veis esperados."
-                                      },
-                                      {
-                                          "name":  "RESTRICOES",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "Compatibilidade, dados, stack e limites."
-                                      }
-                                  ],
-                       "outputs":  [
-                                       "PROGRESSO-FEATURES.md",
-                                       "funcionalidade integrada",
-                                       "testes de fluxo novo e regressÃ£o",
-                                       "relatÃ³rio final"
-                                   ],
-                       "dependencies":  [
-                                            "ai-agent",
-                                            "casapc-mcp",
-                                            "workstation-skill",
-                                            "runtime-and-test-tools-optional"
-                                        ],
-                       "approval_gate":  "ComeÃ§a no Estado A. O Estado B sÃ³ inicia apÃ³s a aprovaÃ§Ã£o explÃ­cita exigida pela skill."
-                   },
-                   {
-                       "id":  "seguranca-auditoria",
-                       "name":  "SeguranÃ§a e auditoria",
-                       "version":  "1.0.0",
-                       "role":  "specialist",
-                       "path":  "skills/seguranca-auditoria/SKILL.md",
-                       "mini_prompt":  "mini-prompts/05-seguranca.md",
-                       "example":  "skills/seguranca-auditoria/examples/EXEMPLO.md",
-                       "summary":  "Audita seguranÃ§a, dependÃªncias, segredos e configuraÃ§Ã£o, e aplica hardening local aprovado.",
-                       "inputs":  [
-                                      {
-                                          "name":  "CAMINHO",
-                                          "type":  "path",
-                                          "required":  true,
-                                          "description":  "Raiz local do projeto a auditar."
-                                      },
-                                      {
-                                          "name":  "ESCOPO",
-                                          "type":  "string",
-                                          "required":  false,
-                                          "description":  "AplicaÃ§Ã£o, dependÃªncias, dados, rede local e recuperaÃ§Ã£o."
-                                      }
-                                  ],
-                       "outputs":  [
-                                       "PROGRESSO-SEGURANCA.md",
-                                       "achados com severidade e evidÃªncias",
-                                       "plano de hardening",
-                                       "validaÃ§Ã£o e riscos residuais"
-                                   ],
-                       "dependencies":  [
-                                            "ai-agent",
-                                            "casapc-mcp",
-                                            "workstation-skill",
-                                            "security-scanners-optional"
-                                        ],
-                       "approval_gate":  "Estado A Ã© auditoria e plano. Hardening no Estado B exige aprovaÃ§Ã£o explÃ­cita."
-                   }
-               ]
+  "manifest_schema_version": "1.0.0",
+  "package": {
+    "id": "skill-pc-casa",
+    "name": "Skill PC Casa",
+    "version": "1.2.0",
+    "language": "pt-BR",
+    "license": "MIT",
+    "repository": "https://github.com/ronokedas/skill_pc_casa",
+    "description": "Seis especialidades portáveis de engenharia de software e uma skill meta de seleção, com perfis ambientais opcionais e validação automatizada do pacote.",
+    "compatibility": {
+      "agent": "Agente de IA capaz de ler Markdown e arquivos locais.",
+      "local_operations": "Requer um adaptador local realmente disponível e autorizado, como CLI, integração de IDE ou MCP.",
+      "default_profile": "profiles/portable-defaults.md",
+      "optional_profiles": [
+        "profiles/local-windows-casapc.md"
+      ],
+      "setup_note": "O repositório não instala ferramentas, não habilita integrações e não concede permissões."
+    },
+    "quickstart": "QUICKSTART.md",
+    "validation_suite": "tests/validate_package.py",
+    "test_report": "TEST-RESULTS.md",
+    "claude_compatibility": {
+      "format": "Each skill is a standalone directory with SKILL.md and YAML name/description frontmatter.",
+      "description_max_chars": 200,
+      "claude_code_project": ".claude/skills/<skill-id>/",
+      "claude_code_personal": "~/.claude/skills/<skill-id>/",
+      "claude_ai_upload": "Create and upload one ZIP per skill directory, preserving the skill folder at the ZIP root.",
+      "manual_fallback": "mini-prompts/",
+      "guide": "CLAUDE-COMPATIBILITY.md",
+      "packaging_script": "tools/package_claude_skills.py",
+      "output_directory": "dist/claude-skills/",
+      "archives": [
+        "meta-selecao.zip",
+        "planejamento-sistemas.zip",
+        "criacao-sistemas.zip",
+        "correcao-sistemas.zip",
+        "redesign-sistemas.zip",
+        "implementacao-sistemas.zip",
+        "seguranca-auditoria.zip"
+      ]
+    }
+  },
+  "loading_policy": {
+    "selection": "Quando houver dúvida, leia manifest.json e skills/meta-selecao/SKILL.md; depois carregue somente a especialidade recomendada.",
+    "specialization": "Carregue uma única skill especializada por tarefa. Não carregue todas as seis por padrão.",
+    "profiles": "profiles/portable-defaults.md é orientação suplementar para uso do repositório completo; skills individuais devem funcionar sem esse arquivo. Carregue um perfil local opcional apenas quando corresponder ao ambiente selecionado.",
+    "approval": "Respeite os gates documentados em cada skill. Aprovação não amplia o escopo nem autoriza operações externas ou destrutivas fora do que foi explicitamente aprovado."
+  },
+  "shared_dependencies": [
+    {
+      "id": "ai-agent",
+      "required_for": "Todas as skills",
+      "description": "Agente capaz de ler arquivos Markdown locais e seguir instruções."
+    },
+    {
+      "id": "local-tool-adapter",
+      "required_for": "Operações em projetos locais",
+      "description": "Ferramentas locais realmente disponíveis e autorizadas, como shell, CLI, integração de IDE ou MCP."
+    },
+    {
+      "id": "portable-defaults-profile",
+      "required_for": "Referência geral de operação",
+      "description": "Padrões portáveis de ferramentas, Docker, autenticação e autorização externa."
+    },
+    {
+      "id": "web-access-optional",
+      "required_for": "Planejamento estratégico",
+      "description": "Acesso à web para verificar versões, suporte, advisories e fontes atuais; se indisponível, declarar a limitação."
+    },
+    {
+      "id": "runtime-and-test-tools-optional",
+      "required_for": "Criação, correção e implementação",
+      "description": "Runtime, gerenciador de pacotes, ferramentas de build e framework de testes do projeto-alvo, quando existentes."
+    },
+    {
+      "id": "browser-or-ui-validation-optional",
+      "required_for": "Redesign de sistemas",
+      "description": "Navegador ou ferramenta visual para validação de interface, se disponível."
+    },
+    {
+      "id": "security-scanners-optional",
+      "required_for": "Segurança e auditoria",
+      "description": "Scanners de segurança apropriados, somente se disponíveis e seguros para o alvo."
+    }
+  ],
+  "skills": [
+    {
+      "id": "meta-selecao",
+      "name": "SeleÃ§Ã£o de especialidade",
+      "version": "1.1.0",
+      "role": "router",
+      "path": "skills/meta-selecao/SKILL.md",
+      "mini_prompt": "mini-prompts/06-selecao.md",
+      "example": "skills/meta-selecao/examples/EXEMPLO.md",
+      "summary": "Classifica a necessidade descrita e recomenda qual das seis especialidades usar, sem executar nem alterar o projeto.",
+      "inputs": [
+        {
+          "name": "DESCRICAO_DO_PROBLEMA",
+          "type": "string",
+          "required": true,
+          "description": "O que estÃ¡ acontecendo ou o resultado desejado."
+        },
+        {
+          "name": "CAMINHO_DO_PROJETO",
+          "type": "string",
+          "required": false,
+          "description": "Caminho local, se jÃ¡ conhecido; nÃ£o Ã© necessÃ¡rio apenas para classificar o pedido."
+        },
+        {
+          "name": "RESTRICOES",
+          "type": "string",
+          "required": false,
+          "description": "Limites tÃ©cnicos, operacionais ou de escopo."
+        }
+      ],
+      "outputs": [
+        "especialidade recomendada",
+        "justificativa vinculada ao pedido",
+        "alternativa prÃ³xima quando houver ambiguidade",
+        "mini-prompt indicado e campos faltantes"
+      ],
+      "dependencies": [
+        "ai-agent"
+      ],
+      "approval_gate": "A skill meta apenas recomenda e prepara o roteamento. A execuÃ§Ã£o depende do mini-prompt especializado e dos gates definidos nele.",
+      "description": "Use quando o usuário não souber qual skill escolher ou descrever uma tarefa de software sem indicar o fluxo. Recomenda a especialidade adequada sem executar mudanças."
+    },
+    {
+      "id": "planejamento-sistemas",
+      "name": "Planejamento estratÃ©gico",
+      "version": "1.1.0",
+      "role": "specialist",
+      "path": "skills/planejamento-sistemas/SKILL.md",
+      "mini_prompt": "mini-prompts/00-planejamento.md",
+      "example": "skills/planejamento-sistemas/examples/EXEMPLO.md",
+      "summary": "Reconhecimento, pesquisa, diagnÃ³stico de oportunidades, priorizaÃ§Ã£o e plano executÃ¡vel em modo somente leitura.",
+      "inputs": [
+        {
+          "name": "CAMINHO",
+          "type": "path",
+          "required": true,
+          "description": "Pasta ou projeto a analisar."
+        },
+        {
+          "name": "OBJETIVO",
+          "type": "string",
+          "required": false,
+          "description": "M1 direcionado, M2 vago ou M3 aberto."
+        },
+        {
+          "name": "RESTRICOES",
+          "type": "string",
+          "required": false,
+          "description": "OrÃ§amento, prazo, stack, privacidade e limites."
+        }
+      ],
+      "outputs": [
+        "PLANO.md",
+        "evidÃªncias locais",
+        "pesquisa referenciada quando disponÃ­vel",
+        "prioridades, riscos e critÃ©rios de aceite"
+      ],
+      "dependencies": [
+        "ai-agent",
+        "local-tool-adapter",
+        "web-access-optional"
+      ],
+      "approval_gate": "O planejamento nÃ£o implementa. A resposta exata `aprovado` autoriza somente gerar o prompt completo de execuÃ§Ã£o, nÃ£o executar o plano.",
+      "description": "Use quando o usuário pedir para explorar ou avaliar um projeto existente, pesquisar alternativas, mapear riscos e oportunidades ou preparar um plano sem implementar."
+    },
+    {
+      "id": "criacao-sistemas",
+      "name": "CriaÃ§Ã£o de sistemas",
+      "version": "1.1.0",
+      "role": "specialist",
+      "path": "skills/criacao-sistemas/SKILL.md",
+      "mini_prompt": "mini-prompts/01-criacao.md",
+      "example": "skills/criacao-sistemas/examples/EXEMPLO.md",
+      "summary": "Planeja e cria um sistema novo no destino autorizado, com arquitetura, documentaÃ§Ã£o, testes e validaÃ§Ã£o.",
+      "inputs": [
+        {
+          "name": "DESTINO",
+          "type": "path",
+          "required": true,
+          "description": "Pasta autorizada para o sistema novo."
+        },
+        {
+          "name": "OBJETIVO",
+          "type": "string",
+          "required": true,
+          "description": "O que o sistema deve fazer e para quem."
+        },
+        {
+          "name": "REQUISITOS",
+          "type": "string",
+          "required": false,
+          "description": "Funcionalidades, telas, integraÃ§Ãµes e critÃ©rios."
+        },
+        {
+          "name": "RESTRICOES",
+          "type": "string",
+          "required": false,
+          "description": "Stack, runtime, orÃ§amento, privacidade e limites."
+        }
+      ],
+      "outputs": [
+        "sistema implementado no destino autorizado",
+        "documentaÃ§Ã£o e progresso",
+        "testes e evidÃªncias reais"
+      ],
+      "dependencies": [
+        "ai-agent",
+        "local-tool-adapter",
+        "runtime-and-test-tools-optional"
+      ],
+      "approval_gate": "ComeÃ§a no Estado A. O Estado B sÃ³ inicia apÃ³s a aprovaÃ§Ã£o explÃ­cita exigida pela skill.",
+      "description": "Use quando o usuário pedir um novo app, site, API, automação ou sistema e não houver projeto adequado para evoluir. Planeja, cria e testa após aprovação."
+    },
+    {
+      "id": "correcao-sistemas",
+      "name": "CorreÃ§Ã£o de sistemas",
+      "version": "1.1.0",
+      "role": "specialist",
+      "path": "skills/correcao-sistemas/SKILL.md",
+      "mini_prompt": "mini-prompts/02-correcao.md",
+      "example": "skills/correcao-sistemas/examples/EXEMPLO.md",
+      "summary": "Investiga defeitos, reproduz falhas, identifica causa raiz e aplica correÃ§Ã£o cirÃºrgica com regressÃ£o.",
+      "inputs": [
+        {
+          "name": "CAMINHO",
+          "type": "path",
+          "required": true,
+          "description": "Raiz do sistema com defeito."
+        },
+        {
+          "name": "SINTOMA",
+          "type": "string",
+          "required": true,
+          "description": "Erro, comportamento incorreto ou forma de reproduÃ§Ã£o."
+        },
+        {
+          "name": "CONTEXTO",
+          "type": "string",
+          "required": false,
+          "description": "Quando comeÃ§ou, logs, ambiente e mudanÃ§as recentes."
+        }
+      ],
+      "outputs": [
+        "diagnÃ³stico com evidÃªncias",
+        "PROGRESSO-FIX.md",
+        "correÃ§Ã£o autorizada",
+        "teste de regressÃ£o e relatÃ³rio"
+      ],
+      "dependencies": [
+        "ai-agent",
+        "local-tool-adapter",
+        "runtime-and-test-tools-optional"
+      ],
+      "approval_gate": "ComeÃ§a no Estado A. Aplicar a correÃ§Ã£o depende da aprovaÃ§Ã£o explÃ­cita prevista na skill.",
+      "description": "Use quando um sistema existente apresentar erro, travamento, regressão, falha de inicialização ou comportamento incorreto e o usuário pedir diagnóstico ou correção."
+    },
+    {
+      "id": "redesign-sistemas",
+      "name": "Redesign de sistemas",
+      "version": "1.1.0",
+      "role": "specialist",
+      "path": "skills/redesign-sistemas/SKILL.md",
+      "mini_prompt": "mini-prompts/03-redesign.md",
+      "example": "skills/redesign-sistemas/examples/EXEMPLO.md",
+      "summary": "Moderniza UX/UI e frontend preservando backend, APIs, contratos e comportamento existente.",
+      "inputs": [
+        {
+          "name": "CAMINHO",
+          "type": "path",
+          "required": true,
+          "description": "Raiz do sistema cuja interface serÃ¡ redesenhada."
+        },
+        {
+          "name": "OBJETIVO_VISUAL",
+          "type": "string",
+          "required": true,
+          "description": "Problemas visuais e experiÃªncia desejada."
+        },
+        {
+          "name": "REFERENCIAS",
+          "type": "string",
+          "required": false,
+          "description": "Imagens, produtos ou direÃ§Ãµes visuais de referÃªncia."
+        },
+        {
+          "name": "RESTRICOES",
+          "type": "string",
+          "required": false,
+          "description": "Telas, dispositivos, acessibilidade e contratos que devem ser preservados."
+        }
+      ],
+      "outputs": [
+        "baseline visual e funcional",
+        "CONTRATO-API.md",
+        "plano e tokens de design",
+        "frontend redesenhado e validaÃ§Ã£o visual quando autorizados"
+      ],
+      "dependencies": [
+        "ai-agent",
+        "local-tool-adapter",
+        "browser-or-ui-validation-optional"
+      ],
+      "approval_gate": "ComeÃ§a no Estado A; mudanÃ§as de frontend no Estado B exigem a aprovaÃ§Ã£o explÃ­cita definida na skill.",
+      "description": "Use quando o usuário quiser modernizar layout, navegação, responsividade ou acessibilidade de uma interface existente, preservando regras de negócio, backend e APIs."
+    },
+    {
+      "id": "implementacao-sistemas",
+      "name": "ImplementaÃ§Ã£o de funcionalidades",
+      "version": "1.1.0",
+      "role": "specialist",
+      "path": "skills/implementacao-sistemas/SKILL.md",
+      "mini_prompt": "mini-prompts/04-implementacao.md",
+      "example": "skills/implementacao-sistemas/examples/EXEMPLO.md",
+      "summary": "Adiciona funcionalidades a um sistema existente de forma aditiva, com baseline, compatibilidade e regressÃ£o.",
+      "inputs": [
+        {
+          "name": "CAMINHO",
+          "type": "path",
+          "required": true,
+          "description": "Raiz do sistema existente."
+        },
+        {
+          "name": "FUNCIONALIDADE",
+          "type": "string",
+          "required": true,
+          "description": "Nova capacidade desejada."
+        },
+        {
+          "name": "CRITERIOS_DE_ACEITE",
+          "type": "string",
+          "required": false,
+          "description": "Comportamentos observÃ¡veis esperados."
+        },
+        {
+          "name": "RESTRICOES",
+          "type": "string",
+          "required": false,
+          "description": "Compatibilidade, dados, stack e limites."
+        }
+      ],
+      "outputs": [
+        "PROGRESSO-FEATURES.md",
+        "funcionalidade integrada",
+        "testes de fluxo novo e regressÃ£o",
+        "relatÃ³rio final"
+      ],
+      "dependencies": [
+        "ai-agent",
+        "local-tool-adapter",
+        "runtime-and-test-tools-optional"
+      ],
+      "approval_gate": "ComeÃ§a no Estado A. O Estado B sÃ³ inicia apÃ³s a aprovaÃ§Ã£o explÃ­cita exigida pela skill.",
+      "description": "Use quando o usuário quiser acrescentar funcionalidade, fluxo, integração, tela funcional ou regra de negócio a um sistema existente que já funciona."
+    },
+    {
+      "id": "seguranca-auditoria",
+      "name": "SeguranÃ§a e auditoria",
+      "version": "1.1.0",
+      "role": "specialist",
+      "path": "skills/seguranca-auditoria/SKILL.md",
+      "mini_prompt": "mini-prompts/05-seguranca.md",
+      "example": "skills/seguranca-auditoria/examples/EXEMPLO.md",
+      "summary": "Audita seguranÃ§a, dependÃªncias, segredos e configuraÃ§Ã£o, e aplica hardening local aprovado.",
+      "inputs": [
+        {
+          "name": "CAMINHO",
+          "type": "path",
+          "required": true,
+          "description": "Raiz local do projeto a auditar."
+        },
+        {
+          "name": "ESCOPO",
+          "type": "string",
+          "required": false,
+          "description": "AplicaÃ§Ã£o, dependÃªncias, dados, rede local e recuperaÃ§Ã£o."
+        }
+      ],
+      "outputs": [
+        "PROGRESSO-SEGURANCA.md",
+        "achados com severidade e evidÃªncias",
+        "plano de hardening",
+        "validaÃ§Ã£o e riscos residuais"
+      ],
+      "dependencies": [
+        "ai-agent",
+        "local-tool-adapter",
+        "security-scanners-optional"
+      ],
+      "approval_gate": "Estado A Ã© auditoria e plano. Hardening no Estado B exige aprovaÃ§Ã£o explÃ­cita.",
+      "description": "Use quando o objetivo principal for auditar vulnerabilidades, segredos, dependências, permissões ou aplicar hardening com evidências e aprovação."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "portable-defaults",
+      "path": "profiles/portable-defaults.md",
+      "required": true,
+      "applies_to": "Qualquer usuário e ambiente que não tenha selecionado um adaptador específico."
+    },
+    {
+      "id": "local-windows-casapc",
+      "path": "profiles/local-windows-casapc.md",
+      "required": false,
+      "applies_to": "Somente o ambiente Windows local do mantenedor, quando CasaPC/dtechcasa estiver explicitamente conectado."
+    }
+  ]
 }

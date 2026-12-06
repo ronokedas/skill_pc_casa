@@ -1,72 +1,57 @@
 # Guia rápido — Skill PC Casa
 
-Este guia leva do clone à primeira utilização. O pacote contém seis especialidades de engenharia e uma skill meta de seleção.
-
 ## 1. Obter o pacote
 
-No PowerShell:
-
-```powershell
+~~~bash
 git clone https://github.com/ronokedas/skill_pc_casa.git
-Set-Location .\skill_pc_casa
-```
+cd skill_pc_casa
+~~~
 
-Se o repositório já estiver clonado:
+Para atualizar um clone existente:
 
-```powershell
-git -C "C:\Ferramentas\skill_pc_casa" pull
-```
+~~~bash
+git -C "<caminho-do-clone>" pull
+~~~
 
-Substitua o caminho de exemplo pelo caminho real do clone.
+## 2. Preparar o agente
 
-## 2. Preparar o ambiente de execução
+Use um agente capaz de ler arquivos locais do repositório. O pacote não instala ferramentas, concede permissões, configura credenciais nem habilita integrações automaticamente.
 
-As skills foram escritas para uso com um agente de IA que consiga ler arquivos locais. Para operações no Windows, configure e autorize o CasaPC/MCP separadamente, conforme a documentação do próprio ambiente.
+Para carregar skills nativamente no Claude, siga CLAUDE-COMPATIBILITY.md. Cada pasta skills/<id>/ é uma skill independente. Para Claude.ai, gere ZIPs individuais com tools/package_claude_skills.py. Para agentes sem carregamento nativo, use os mini-prompts como fallback.
 
-Este repositório **não instala nem configura** CasaPC/MCP, não concede permissões e não ativa ferramentas automaticamente. Também não contém credenciais.
+profiles/portable-defaults.md contém orientações gerais para o fluxo manual com o repositório completo. profiles/local-windows-casapc.md é específico do mantenedor e só deve ser carregado se esse ambiente tiver sido selecionado explicitamente.
 
-Antes de uma tarefa, confirme que o agente consegue ler o clone e, quando a execução local for necessária, que as ferramentas CasaPC estão disponíveis e autorizadas.
+## 3. Escolher
 
-## 3. Deixe a skill meta escolher
+Se não souber qual usar, comece por mini-prompts/06-selecao.md. A skill meta tem uma matriz própria e também consulta manifest.json quando o repositório completo está disponível.
 
-Abra `mini-prompts/06-selecao.md`, substitua `[CAMINHO_LOCAL_DO_REPOSITORIO]` pelo caminho real e descreva o problema. A skill meta consulta `manifest.json`, recomenda uma das seis especialidades e indica o mini-prompt correspondente.
-
-A seleção não modifica o projeto. Ela não precisa ler todas as skills especializadas.
-
-## 4. Ative a especialidade
-
-Depois da recomendação, abra somente o mini-prompt indicado em `mini-prompts/`. Preencha o caminho do projeto e os detalhes exigidos, então envie-o ao agente com acesso local.
-
-Se você já sabe qual especialidade usar, pule a etapa anterior e abra diretamente:
-
-| Necessidade | Mini-prompt |
+| Pedido | Mini-prompt |
 |---|---|
-| Diagnosticar e planejar sem implementar | `00-planejamento.md` |
-| Criar um sistema novo | `01-criacao.md` |
-| Corrigir um defeito existente | `02-correcao.md` |
-| Redesenhar interface/frontend | `03-redesign.md` |
-| Adicionar funcionalidade a sistema existente | `04-implementacao.md` |
-| Auditar segurança e propor hardening | `05-seguranca.md` |
+| Planejar sem implementar | 00-planejamento.md |
+| Criar sistema novo | 01-criacao.md |
+| Corrigir defeito | 02-correcao.md |
+| Redesenhar interface | 03-redesign.md |
+| Acrescentar funcionalidade | 04-implementacao.md |
+| Auditar segurança | 05-seguranca.md |
 
-## 5. Faça o primeiro teste
+Substitua [CAMINHO_LOCAL_DO_REPOSITORIO] pelo caminho real do clone e preencha os campos.
 
-Use este pedido de teste com a skill meta:
+## 4. Gates de execução
 
-> Tenho um sistema web existente e quero adicionar um filtro por período à tabela de movimentações, preservando o backend e as funcionalidades atuais. Qual especialidade devo usar?
+- Especialidades de execução começam no Estado A: reconhecimento, diagnóstico, baseline e plano.
+- O Estado B começa somente após a aprovação explícita prevista na skill.
+- Planejamento é somente leitura. aprovado gera apenas um prompt de execução; não executa o plano.
+- Aprovação não amplia escopo nem autoriza operações destrutivas/externas não previstas.
+- Docker é opcional; preserve o runtime adequado. Use containers somente se já fizerem parte do projeto, forem solicitados ou houver benefício concreto explicado.
+- Preserve autenticação existente. Um mecanismo novo exige requisito ou risco demonstrado, justificativa, plano de migração e aprovação específica.
+- Nunca invente execução, logs, resultados ou testes.
 
-Resultado esperado: a skill meta deve indicar **Implementação de funcionalidades** (`implementacao-sistemas`) e apontar `mini-prompts/04-implementacao.md`. Ela deve explicar por que não é apenas redesign e não deve alterar arquivos.
+## 5. Validar o pacote
 
-Para testar uma especialidade, use o arquivo `skills/<nome>/examples/EXEMPLO.md`. A seção “Saída esperada” é um contrato ilustrativo de comportamento, não uma alegação de que o exemplo foi executado em um projeto real.
+Com Python 3.9 ou superior e sem dependências externas:
 
-## 6. Regras essenciais
+~~~bash
+python tests/validate_package.py
+~~~
 
-- Carregue uma única especialidade por tarefa; não carregue todas por padrão.
-- Respeite o Estado A/Estado B e a aprovação explícita descrita em cada skill.
-- A palavra `aprovado` não autoriza mudanças fora do escopo apresentado.
-- Docker é opcional; preserve o modo nativo quando adequado.
-- Não adicione autenticação nova nem opere VPS, Caddy, firewall, túnel ou infraestrutura remota.
-- Diferencie evidência observada, teste executado, hipótese e item não verificado.
-
-## 7. Arquivo de metadados
-
-`manifest.json` descreve a versão do pacote e, para cada skill, seu identificador, versão, caminho, mini-prompt, finalidade, parâmetros de entrada, saídas, dependências e gate de aprovação. Ele é um catálogo de metadados: não é um instalador nem um gerenciador de permissões.
+O validador confere manifesto, frontmatter, gatilhos, limites de metadados, caminhos, dependências, exemplos, critérios de pronto, perfis e portabilidade. Ele não executa as skills em projetos reais nem avalia sessões de agentes em produção. Consulte TEST-RESULTS.md.

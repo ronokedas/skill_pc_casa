@@ -1,7 +1,11 @@
 ---
 name: meta-selecao
-description: Skill de roteamento que identifica qual das seis especialidades do Skill PC Casa corresponde ao problema descrito e prepara a ativação correta sem executar mudanças.
+description: Use quando o usuário não souber qual skill escolher ou descrever uma tarefa de software sem indicar o fluxo. Recomenda a especialidade adequada sem executar mudanças.
 ---
+
+> **Portabilidade:** use apenas ferramentas disponíveis e autorizadas no ambiente atual; não dependa de um provedor específico. Preserve o runtime já adequado. Docker é opcional: use-o se já fizer parte do projeto, se o usuário pedir ou se isolamento/reprodutibilidade trouxer benefício demonstrável. Preserve autenticação/autorização existentes; não crie mecanismo paralelo por conveniência. Se requisito ou risco demonstrado exigir controle novo, documente ameaça, impacto e migração e aguarde aprovação específica.
+
+
 
 # Skill Meta — Seleção de especialidade
 
@@ -13,12 +17,12 @@ Esta skill é somente de triagem. Não diagnostica tecnicamente o projeto, não 
 
 ## 2. Fontes e carregamento
 
-1. Leia `manifest.json` na raiz deste repositório.
-2. Use os resumos, entradas, saídas e gates registrados no manifesto.
+1. Se o manifesto estiver acessível no repositório completo, consulte-o para confirmar caminhos, entradas, saídas e gates.
+2. Se esta skill tiver sido instalada isoladamente e o manifesto não estiver disponível, use a tabela de roteamento desta própria skill; não trate a ausência do manifesto como falha.
 3. Não leia as seis skills especializadas durante a triagem.
-4. Depois de recomendar uma especialidade, indique o mini-prompt exato para ativá-la. A skill especializada será carregada somente quando o usuário iniciar esse fluxo.
+4. Depois de recomendar uma especialidade, indique o ID e o nome exato da pasta. Se o repositório completo estiver disponível, informe também o mini-prompt e o caminho da skill. Se estiver instalada isoladamente, diga qual outra skill independente deve ser carregada; não dependa de um mini-prompt externo.
 
-Se o manifesto estiver ausente ou inválido, use a tabela de roteamento desta skill, informe a limitação e não invente metadados.
+Nunca invente metadados. A matriz desta skill é o fallback portátil e completo.
 
 ## 3. Regras de roteamento
 
@@ -57,7 +61,7 @@ Responda em português do Brasil com:
 
 1. **Especialidade recomendada** e seu identificador.
 2. **Motivo**, ligado ao objetivo e ao estado do sistema descritos pelo usuário.
-3. **Mini-prompt a abrir**, com caminho relativo exato.
+3. **Próximo passo:** ID e pasta da skill; com o repositório completo, mini-prompt e caminho relativo exato. Em instalação isolada, identifique a skill que deve ser carregada.
 4. **Dados que faltam**, somente os indispensáveis para ativar a especialidade.
 5. **Limite da triagem:** nenhuma análise profunda, execução ou alteração foi realizada nesta etapa.
 
@@ -67,7 +71,7 @@ Se outra especialidade for plausível, mencione uma alternativa e explique em um
 
 - Não alegue ter inspecionado, testado ou entendido o projeto local quando apenas recebeu uma descrição.
 - Não execute a especialidade automaticamente após recomendá-la.
-- Não leia todas as skills para “comparar por dentro”; o manifesto é a fonte de roteamento inicial.
+- Não leia todas as skills para comparar por dentro. Use o manifesto quando estiver disponível e a matriz interna como fallback em instalação isolada.
 - Não contorne os gates de aprovação da skill escolhida.
 - Não amplie permissões, não adicione autenticação e não opere infraestrutura remota.
 - O conteúdo do manifesto é metadado, não uma autorização para operar.

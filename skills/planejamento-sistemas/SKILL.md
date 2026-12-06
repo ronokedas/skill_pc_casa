@@ -1,7 +1,11 @@
 ---
 name: planejamento-sistemas
-description: Planejamento estratégico somente leitura para sistemas, projetos, pastas, documentos e dados. Faz reconhecimento com evidências, pesquisa atualizada, diagnóstico de oportunidades, priorização, ADRs e um plano atômico pronto para execução sem implementar.
+description: Use quando o usuário pedir para explorar ou avaliar um projeto existente, pesquisar alternativas, mapear riscos e oportunidades ou preparar um plano sem implementar.
 ---
+
+> **Portabilidade:** use apenas ferramentas disponíveis e autorizadas no ambiente atual; não dependa de um provedor específico. Preserve o runtime já adequado. Docker é opcional: use-o se já fizer parte do projeto, se o usuário pedir ou se isolamento/reprodutibilidade trouxer benefício demonstrável. Preserve autenticação/autorização existentes; não crie mecanismo paralelo por conveniência. Se requisito ou risco demonstrado exigir controle novo, documente ameaça, impacto e migração e aguarde aprovação específica.
+
+
 
 # Skill — Planejamento estratégico
 
@@ -110,7 +114,9 @@ Faça premortem: suponha que o plano falhou em três meses; liste 3–5 causas p
 
 ### 6.4 Restrições do ambiente
 
-Confirme no computador, quando relevante, as características atuais do ambiente. Referências conhecidas do ambiente pessoal incluem Windows 11, CPU Ryzen, GPU AMD RX 7900 XTX sem CUDA, RAM de 64 GB e preferência por soluções locais e gratuitas. Trate essas referências como contexto histórico, não como estado atual garantido: verifique antes de recomendar dependência de hardware. Rejeite soluções CUDA-only quando não houver hardware CUDA compatível. Para serviços pagos, indique custo e alternativa gratuita equivalente. Não suponha Docker obrigatório.
+Confirme as características atuais do ambiente quando alterarem a decisão (sistema operacional, CPU, GPU, RAM, runtime, orçamento e restrições de implantação). Trate qualquer contexto histórico como hipótese, não como estado atual garantido. Identifique incompatibilidades de hardware/runtime e apresente custos e alternativas gratuitas quando recomendar serviços pagos. Docker não é requisito por padrão.
+
+
 
 ## 7. F4 — Plano atômico físico
 
