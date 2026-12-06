@@ -109,7 +109,7 @@ Orçamento de invasão: tocar no mínimo de arquivos existentes. Como meta de re
 - Nunca executar DROP TABLE, DROP COLUMN, TRUNCATE, recriar schema, renomear tabela/coluna ou alterar tipo de maneira destrutiva no fluxo normal da feature.
 - Nunca rodar seed que sobrescreva dados.
 - Coluna nova NOT NULL em tabela populada: introduzir nullable, backfill controlado e só então adicionar constraint, se o plano demonstrar segurança.
-- Preferir tabela nova com FK ou view própria quando possível.
+- Preferir tabela nova com FK ou view própria quando possível. Se a feature parecer exigir alteração em tabela existente, primeiro tente modelar a extensão em tabela nova relacionada; qualquer alteração inevitável no schema antigo precisa ser demonstrada como indispensável, aparecer arquivo/coluna por arquivo no plano aprovado e ter migração incremental/rollback compatível. Nunca apagar ou renomear estruturas existentes.
 - Documentar rollback e provar em ambiente de desenvolvimento/teste sem dados reais. Não experimentar rollback destrutivo no banco do usuário.
 
 ### Dependências e configuração
@@ -163,12 +163,12 @@ Apresentar:
 4. Uma funcionalidade por vez, na ordem aprovada. Mantenha o sistema rodando sempre que possível.
 5. Reinicie somente o serviço afetado. Leia logs reais e confirme saúde.
 6. Se a baseline piorar, reverta a mudança desta feature de forma segura; não reescreva o sistema antigo para acomodá-la.
-7. Não faça push remoto sem pedido explícito.
+7. Não faça push remoto sem pedido explícito. No PowerShell 5.1, não use &&; coloque caminhos entre aspas. Para HTTP use Invoke-RestMethod ou curl.exe, nunca curl puro. Não altere portas existentes; verifique listener antes de propor uma nova porta.
 
 ### Git e preservação
 
 - Nunca usar git reset --hard, git clean -fd, push --force, apagar branch, reescrever histórico ou descartar trabalho do usuário.
-- Se houver mudanças não commitadas, preserve-as. Snapshot somente quando seguro e dentro da pasta autorizada.
+- Se houver mudanças não commitadas, preserve-as. Antes das features, faça snapshot seguro do trabalho preexistente quando isso for possível sem incluir segredos ou arquivos não relacionados; use commit local chore: snapshot antes das features ou referência de backup equivalente. Snapshot nunca autoriza descartar os arquivos originais.
 - Commit por tarefa validada, com mensagem convencional apropriada.
 
 ## 12. Verificação final
