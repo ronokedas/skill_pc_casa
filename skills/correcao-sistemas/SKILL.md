@@ -120,7 +120,8 @@ erro → capturar saída completa/stdout/stderr → ler logs relevantes → iden
 - Docker não é obrigatório. Usar somente se o projeto já depende dele ou se a justificativa estiver no plano aprovado.
 - Nunca executar docker system prune, docker compose down -v, remover volumes, apagar containers/volumes de outros projetos ou destruir dados.
 - Não alterar portas existentes. Investigar conflito de porta quando o bug envolver rede/serviço.
-- No PowerShell 5.1, não usar &&; usar comandos separados ou ;. Colocar caminhos entre aspas e usar curl.exe para evidência HTTP quando o comportamento de status 4xx/5xx importar.
+- No PowerShell 5.1, não usar &&; usar comandos separados ou ;. Colocar caminhos entre aspas e usar curl.exe para evidência HTTP quando o comportamento de status 4xx/5xx importar. Para listeners, usar Get-NetTCPConnection; investigar faixas reservadas do Windows se houver conflito.
+- Usar o MCP CasaPC/dtechcasa para leitura, inspeção, edição e execução local quando estiver conectado e as ferramentas estiverem disponíveis. Consultar schemas reais; nunca fingir chamada de plugin ou ferramenta ausente.
 - Segredos devem permanecer mascarados; não registrar token, senha ou valor de chave nos relatórios/evidências.
 - Não acessar VPS nem alterar Caddy, firewall, túnel, DNS ou gateway público. Não adicionar autenticação nova.
 
